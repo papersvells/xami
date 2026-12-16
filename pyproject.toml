@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xami"
+version = "0.1.0"
+description = "Anàlisi d'espectres UV-visible mitjançant l'ajust d'un pic gaussià"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+]
+
+[project.scripts]
+xami = "xami.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["xami*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
